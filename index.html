@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Механизм перезапуска</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Операционная панель</p>
+          <h1>Механизм перезапуска</h1>
+        </div>
+        <div class="user-chip" aria-label="Текущий пользователь">
+          <span class="user-dot"></span>
+          <span>ivan.petrov</span>
+        </div>
+      </header>
+
+      <section class="section" aria-labelledby="config-title">
+        <div class="section-head">
+          <div>
+            <h2 id="config-title">Конфигуратор перезапуска</h2>
+            <p>Загрузите CSV, укажите время и причину, затем подтвердите запуск.</p>
+          </div>
+        </div>
+
+        <form id="restart-form" class="form-grid">
+          <label class="field file-field">
+            <span>Файл со списком объектов <strong>*</strong></span>
+            <input id="csv-file" type="file" accept=".csv,text/csv" required />
+            <span class="file-hint" id="file-hint">Только формат .csv</span>
+          </label>
+
+          <label class="field">
+            <span>Когда выполнить перезапуск</span>
+            <input id="restart-time" type="datetime-local" />
+          </label>
+
+          <label class="field field-wide">
+            <span>Причина перезапуска <strong>*</strong></span>
+            <textarea
+              id="restart-reason"
+              rows="4"
+              maxlength="240"
+              placeholder="Например: обновление параметров после релиза"
+              required
+            ></textarea>
+          </label>
+
+          <label class="checkbox-field">
+            <input id="skip-dedupe" type="checkbox" />
+            <span>Запустить без проверки дублей</span>
+          </label>
+
+          <div class="actions">
+            <button type="submit" class="primary-button">Запустить перезапуск</button>
+            <button type="button" id="clear-form" class="secondary-button">Очистка</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="section" aria-labelledby="history-title">
+        <div class="section-head">
+          <div>
+            <h2 id="history-title">История перезапусков</h2>
+            <p>Созданные задачи и их текущие статусы.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>№</th>
+                <th>Создано</th>
+                <th>Время перезапуска</th>
+                <th>Причина</th>
+                <th>Инициатор</th>
+                <th>Статус</th>
+                <th>Действие</th>
+              </tr>
+            </thead>
+            <tbody id="history-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="confirm-dialog" class="confirm-dialog">
+      <form method="dialog">
+        <h3>Подтвердить запуск?</h3>
+        <p id="confirm-text"></p>
+        <div class="dialog-actions">
+          <button value="cancel" class="secondary-button">Отмена</button>
+          <button value="ok" class="primary-button">ОК</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="cancel-dialog" class="confirm-dialog">
+      <form method="dialog">
+        <h3>Подтвердить отмену?</h3>
+        <p id="cancel-text"></p>
+        <div class="dialog-actions">
+          <button value="back" class="secondary-button">Назад</button>
+          <button value="ok" class="primary-button">ОК</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
